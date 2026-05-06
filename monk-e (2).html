@@ -1,0 +1,1273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Monk-E: India's Largest Creator Business</title>
+ <link rel="stylesheet" href="style.css">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,300&family=Playfair+Display:ital@1&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --black: #0a0a0a;
+    --white: #f5f2ed;
+    --cream: #ede9e1;
+    --accent: #ff3c00;
+    --muted: #8a8278;
+    --border: rgba(255,255,255,0.1);
+    --font-display: 'Bebas Neue', sans-serif;
+    --font-body: 'DM Sans', sans-serif;
+    --font-italic: 'Playfair Display', serif;
+  }
+
+  html { scroll-behavior: smooth; }
+  
+
+  body {
+    font-family: var(--font-body);
+    background: var(--black);
+    color: var(--white);
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* Custom cursor */
+  .cursor {
+    width: 10px; height: 10px;
+    background: var(--accent);
+    border-radius: 50%;
+    position: fixed; top: 0; left: 0;
+    pointer-events: none; z-index: 9999;
+    transform: translate(-50%, -50%);
+    transition: transform 0.1s, width 0.2s, height 0.2s;
+  }
+  .cursor-ring {
+    width: 36px; height: 36px;
+    border: 1.5px solid rgba(255,255,255,0.4);
+    border-radius: 50%;
+    position: fixed; top: 0; left: 0;
+    pointer-events: none; z-index: 9998;
+    transform: translate(-50%, -50%);
+    transition: transform 0.15s ease-out, width 0.2s, height 0.2s, border-color 0.2s;
+  }
+  body:hover .cursor-ring { border-color: rgba(255,60,0,0.5); }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 22px 48px;
+    border-bottom: 1px solid transparent;
+    transition: background 0.4s, border-color 0.4s;
+  }
+  nav.scrolled {
+    background: rgba(10,10,10,0.92);
+    backdrop-filter: blur(12px);
+    border-color: var(--border);
+  }
+  .nav-logo {
+    font-family: var(--font-display);
+    font-size: 26px;
+    letter-spacing: 3px;
+    color: var(--white);
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--accent); }
+  .nav-links { display: flex; gap: 36px; list-style: none; }
+  .nav-links a {
+    color: rgba(245,242,237,0.65);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--white); }
+  .nav-cta {
+    display: flex; align-items: center; gap: 8px;
+    background: var(--accent);
+    color: var(--white);
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 10px 20px;
+    border-radius: 2px;
+    transition: background 0.2s, transform 0.2s;
+  }
+  .nav-cta:hover { background: #e03500; transform: translateY(-1px); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column;
+    justify-content: flex-end;
+    padding: 0 48px 80px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 80% 60% at 60% 30%, #1a1210 0%, var(--black) 70%);
+  }
+  .hero-noise {
+    position: absolute; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    opacity: 0.4;
+  }
+  .hero-eyebrow {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 20px;
+    position: relative;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .hero-eyebrow::before {
+    content: '';
+    width: 32px; height: 1px;
+    background: var(--accent);
+  }
+  .hero-title {
+    font-family: var(--font-display);
+    font-size: clamp(72px, 10vw, 148px);
+    line-height: 0.9;
+    letter-spacing: -1px;
+    position: relative;
+    max-width: 900px;
+  }
+  .hero-title .line2 {
+    color: transparent;
+    -webkit-text-stroke: 1.5px rgba(245,242,237,0.3);
+    font-style: normal;
+  }
+  .hero-title .italic-word {
+    font-family: var(--font-italic);
+    font-size: 0.8em;
+    color: var(--accent);
+    -webkit-text-stroke: 0;
+  }
+  .hero-sub {
+    font-size: 15px;
+    font-weight: 300;
+    color: rgba(245,242,237,0.5);
+    max-width: 420px;
+    line-height: 1.7;
+    margin-top: 28px;
+    position: relative;
+  }
+  .hero-actions {
+    display: flex; align-items: center; gap: 28px;
+    margin-top: 40px;
+    position: relative;
+  }
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: var(--white);
+    color: var(--black);
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 14px 28px;
+    border-radius: 2px;
+    transition: background 0.2s, transform 0.2s;
+  }
+  .btn-primary:hover { background: var(--cream); transform: translateY(-2px); }
+  .btn-primary .arrow { font-size: 16px; }
+  .hero-stat {
+    display: flex; flex-direction: column;
+  }
+  .hero-stat-num {
+    font-family: var(--font-display);
+    font-size: 42px;
+    letter-spacing: 1px;
+    line-height: 1;
+    color: var(--white);
+  }
+  .hero-stat-label {
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-top: 4px;
+  }
+  .hero-divider { width: 1px; height: 40px; background: var(--border); }
+
+  /* MARQUEE */
+  .marquee-section {
+    padding: 28px 0;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    overflow: hidden;
+    background: rgba(255,255,255,0.02);
+  }
+  .marquee-label {
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-align: center;
+    margin-bottom: 20px;
+  }
+  .marquee-track {
+    display: flex; gap: 60px;
+    animation: marquee 22s linear infinite;
+    width: max-content;
+  }
+  .marquee-track:hover { animation-play-state: paused; }
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  .brand-pill {
+    display: flex; align-items: center; gap: 8px;
+    font-family: var(--font-display);
+    font-size: 20px;
+    letter-spacing: 2px;
+    color: rgba(245,242,237,0.3);
+    white-space: nowrap;
+    transition: color 0.2s;
+  }
+  .brand-pill:hover { color: var(--white); }
+  .brand-pill .dot { width: 5px; height: 5px; border-radius: 50%; background: var(--accent); }
+
+  /* ABOUT STRIP */
+  .about-strip {
+    display: grid; grid-template-columns: 1fr 1fr;
+    border-bottom: 1px solid var(--border);
+  }
+  .about-left {
+    padding: 80px 48px;
+    border-right: 1px solid var(--border);
+  }
+  .section-eyebrow {
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 28px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .section-eyebrow::before {
+    content: '>'; font-family: monospace;
+    color: var(--muted);
+  }
+  .about-text {
+    font-size: 17px;
+    font-weight: 300;
+    line-height: 1.8;
+    color: rgba(245,242,237,0.7);
+    max-width: 480px;
+  }
+  .about-text strong { color: var(--white); font-weight: 500; }
+  .about-link {
+    display: inline-flex; align-items: center; gap: 8px;
+    margin-top: 36px;
+    color: var(--white);
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    border-bottom: 1px solid rgba(245,242,237,0.3);
+    padding-bottom: 4px;
+    transition: border-color 0.2s;
+  }
+  .about-link:hover { border-color: var(--white); }
+  .about-right {
+    display: grid; grid-template-columns: 1fr 1fr;
+  }
+  .stat-box {
+    padding: 48px 36px;
+    border-right: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    display: flex; flex-direction: column; justify-content: flex-end;
+  }
+  .stat-box:nth-child(2n) { border-right: none; }
+  .stat-box:nth-child(n+3) { border-bottom: none; }
+  .stat-num {
+    font-family: var(--font-display);
+    font-size: 56px;
+    letter-spacing: 1px;
+    line-height: 1;
+    color: var(--white);
+  }
+  .stat-num span { color: var(--accent); }
+  .stat-desc {
+    font-size: 12px;
+    color: var(--muted);
+    letter-spacing: 0.5px;
+    margin-top: 8px;
+    line-height: 1.5;
+  }
+
+  /* SERVICES */
+  .services {
+    padding: 100px 48px;
+    border-bottom: 1px solid var(--border);
+  }
+  .section-header {
+    display: flex; justify-content: space-between; align-items: flex-end;
+    margin-bottom: 60px;
+  }
+  .section-title {
+    font-family: var(--font-display);
+    font-size: clamp(44px, 6vw, 80px);
+    letter-spacing: 1px;
+    line-height: 0.95;
+  }
+  .services-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  .service-card {
+    padding: 40px 32px;
+    border-right: 1px solid var(--border);
+    position: relative;
+    overflow: hidden;
+    transition: background 0.3s;
+  }
+  .service-card:last-child { border-right: none; }
+  .service-card:hover { background: rgba(255,255,255,0.03); }
+  .service-card::after {
+    content: '';
+    position: absolute; bottom: 0; left: 0; right: 0;
+    height: 2px;
+    background: var(--accent);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s ease;
+  }
+  .service-card:hover::after { transform: scaleX(1); }
+  .service-num {
+    font-family: var(--font-display);
+    font-size: 13px;
+    letter-spacing: 2px;
+    color: var(--accent);
+    margin-bottom: 24px;
+  }
+  .service-name {
+    font-family: var(--font-display);
+    font-size: 28px;
+    letter-spacing: 1px;
+    line-height: 1.1;
+    margin-bottom: 16px;
+  }
+  .service-desc {
+    font-size: 13px;
+    font-weight: 300;
+    color: rgba(245,242,237,0.5);
+    line-height: 1.7;
+    margin-bottom: 24px;
+  }
+  .service-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tag {
+    font-size: 10px;
+    letter-spacing: 0.5px;
+    color: var(--muted);
+    border: 1px solid var(--border);
+    padding: 4px 10px;
+    border-radius: 20px;
+  }
+
+  /* BRANDS */
+  .brands-section {
+    padding: 100px 48px;
+    border-bottom: 1px solid var(--border);
+  }
+  .brands-stats {
+    display: flex; gap: 60px;
+    margin-bottom: 60px;
+  }
+  .brand-stat {
+    display: flex; flex-direction: column;
+  }
+  .brand-stat-num {
+    font-family: var(--font-display);
+    font-size: 72px;
+    letter-spacing: 1px;
+    line-height: 1;
+    color: var(--white);
+  }
+  .brand-stat-num span { color: var(--accent); }
+  .brand-stat-label {
+    font-size: 12px;
+    color: var(--muted);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-top: 6px;
+  }
+  .brands-marquee-wrapper { overflow: hidden; }
+  .brands-marquee-inner {
+    display: flex; gap: 0;
+    animation: marquee2 30s linear infinite;
+    width: max-content;
+  }
+  @keyframes marquee2 {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  .brand-logo-box {
+    padding: 28px 40px;
+    border: 1px solid var(--border);
+    font-family: var(--font-display);
+    font-size: 18px;
+    letter-spacing: 3px;
+    color: rgba(245,242,237,0.25);
+    white-space: nowrap;
+    transition: color 0.3s, background 0.3s;
+    margin-right: -1px;
+  }
+  .brand-logo-box:hover { color: var(--white); background: rgba(255,255,255,0.04); }
+
+  /* CREATORS */
+  .creators-section {
+    padding: 100px 48px;
+    border-bottom: 1px solid var(--border);
+  }
+  .creators-scroll {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    margin-top: 60px;
+  }
+  .creator-card {
+    background: var(--black);
+    padding: 0;
+    overflow: hidden;
+    position: relative;
+    aspect-ratio: 3/4;
+    cursor: pointer;
+  }
+  .creator-img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    filter: grayscale(30%) contrast(1.05);
+    transition: transform 0.5s ease, filter 0.4s;
+  }
+  .creator-card:hover .creator-img {
+    transform: scale(1.06);
+    filter: grayscale(0%) contrast(1.1);
+  }
+  .creator-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(10,10,10,0.9) 0%, transparent 50%);
+    padding: 24px;
+    display: flex; flex-direction: column; justify-content: flex-end;
+  }
+  .creator-name {
+    font-family: var(--font-display);
+    font-size: 22px;
+    letter-spacing: 1px;
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+  .creator-location {
+    font-size: 11px;
+    color: rgba(245,242,237,0.5);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+  .creator-followers {
+    font-family: var(--font-display);
+    font-size: 14px;
+    color: var(--accent);
+    letter-spacing: 1px;
+    margin-top: 8px;
+  }
+  .creators-cta {
+    display: flex; justify-content: center;
+    margin-top: 48px;
+  }
+
+  /* CASE STUDIES */
+  .case-studies {
+    padding: 100px 48px;
+    border-bottom: 1px solid var(--border);
+  }
+  .cases-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 1px; background: var(--border);
+    border: 1px solid var(--border);
+    margin-top: 60px;
+  }
+  .case-card {
+    background: var(--black);
+    padding: 36px;
+    position: relative;
+    overflow: hidden;
+    transition: background 0.3s;
+  }
+  .case-card:hover { background: rgba(255,255,255,0.02); }
+  .case-brand-logo {
+    font-family: var(--font-display);
+    font-size: 18px;
+    letter-spacing: 2px;
+    color: var(--muted);
+    margin-bottom: 24px;
+  }
+  .case-title {
+    font-family: var(--font-display);
+    font-size: 36px;
+    letter-spacing: 1px;
+    line-height: 1.1;
+    color: var(--white);
+    margin-bottom: 16px;
+  }
+  .case-desc {
+    font-size: 13px;
+    font-weight: 300;
+    color: rgba(245,242,237,0.5);
+    line-height: 1.7;
+    margin-bottom: 28px;
+  }
+  .case-meta {
+    display: flex; gap: 20px;
+    flex-wrap: wrap;
+  }
+  .case-meta-item { display: flex; flex-direction: column; }
+  .case-meta-label {
+    font-size: 9px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .case-meta-value {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--white);
+    margin-top: 2px;
+  }
+  .case-tag {
+    position: absolute; top: 36px; right: 36px;
+    font-size: 9px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--accent);
+    border: 1px solid var(--accent);
+    padding: 4px 10px;
+    border-radius: 20px;
+  }
+
+  /* PRESS */
+  .press-section {
+    padding: 100px 48px;
+    border-bottom: 1px solid var(--border);
+  }
+  .press-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 1px; background: var(--border);
+    border: 1px solid var(--border);
+    margin-top: 60px;
+  }
+  .press-item {
+    background: var(--black);
+    padding: 32px;
+    display: flex; align-items: center; justify-content: center;
+    text-decoration: none;
+    font-family: var(--font-display);
+    font-size: 20px;
+    letter-spacing: 3px;
+    color: rgba(245,242,237,0.2);
+    text-align: center;
+    transition: background 0.3s, color 0.3s;
+    min-height: 100px;
+  }
+  .press-item:hover { background: rgba(255,60,0,0.05); color: var(--white); }
+
+  /* CTA SECTION */
+  .cta-section {
+    padding: 120px 48px;
+    display: flex; flex-direction: column; align-items: center; text-align: center;
+    position: relative; overflow: hidden;
+    border-bottom: 1px solid var(--border);
+  }
+  .cta-section::before {
+    content: '';
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(255,60,0,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .cta-tagline {
+    font-family: var(--font-display);
+    font-size: clamp(48px, 8vw, 120px);
+    line-height: 0.92;
+    letter-spacing: -1px;
+    position: relative;
+    max-width: 900px;
+  }
+  .cta-tagline .outline {
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(245,242,237,0.2);
+  }
+  .cta-tagline .italic {
+    font-family: var(--font-italic);
+    color: var(--accent);
+    font-size: 0.85em;
+  }
+  .cta-btn {
+    margin-top: 52px;
+    display: inline-flex; align-items: center; gap: 12px;
+    background: var(--accent);
+    color: var(--white);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 18px 40px;
+    border-radius: 2px;
+    transition: background 0.2s, transform 0.2s;
+  }
+  .cta-btn:hover { background: #e03500; transform: translateY(-3px); }
+
+  /* FOOTER */
+  footer {
+    padding: 60px 48px 36px;
+  }
+  .footer-top {
+    display: flex; justify-content: space-between; align-items: flex-start;
+    padding-bottom: 48px;
+    border-bottom: 1px solid var(--border);
+  }
+  .footer-brand { max-width: 320px; }
+  .footer-logo {
+    font-family: var(--font-display);
+    font-size: 32px;
+    letter-spacing: 3px;
+    color: var(--white);
+    margin-bottom: 12px;
+  }
+  .footer-logo span { color: var(--accent); }
+  .footer-tagline {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.6;
+    margin-bottom: 20px;
+  }
+  .footer-email {
+    font-size: 14px;
+    color: var(--white);
+    text-decoration: none;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 2px;
+    transition: border-color 0.2s;
+  }
+  .footer-email:hover { border-color: var(--white); }
+  .footer-links {
+    display: flex; gap: 60px;
+  }
+  .footer-col h4 {
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 16px;
+  }
+  .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .footer-col a {
+    font-size: 14px;
+    color: rgba(245,242,237,0.6);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .footer-col a:hover { color: var(--white); }
+  .footer-bottom {
+    display: flex; justify-content: space-between; align-items: center;
+    padding-top: 28px;
+  }
+  .footer-copy {
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .footer-legal { display: flex; gap: 20px; }
+  .footer-legal a {
+    font-size: 12px;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .footer-legal a:hover { color: var(--white); }
+
+  /* ANIMATIONS */
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* Hamburger for mobile */
+  .hamburger { display: none; }
+
+  @media (max-width: 1100px) {
+    .services-grid { grid-template-columns: repeat(2, 1fr); }
+    .creators-scroll { grid-template-columns: repeat(3, 1fr); }
+    .press-grid { grid-template-columns: repeat(4, 1fr); }
+  }
+  @media (max-width: 900px) {
+    nav { padding: 18px 24px; }
+    .nav-links { display: none; }
+    .hero, .services, .brands-section, .creators-section, .case-studies, .press-section, .cta-section { padding-left: 24px; padding-right: 24px; }
+    .about-strip { grid-template-columns: 1fr; }
+    .about-left { padding: 60px 24px; border-right: none; border-bottom: 1px solid var(--border); }
+    .about-right { grid-template-columns: repeat(2, 1fr); }
+    .creators-scroll { grid-template-columns: repeat(2, 1fr); }
+    .cases-grid { grid-template-columns: 1fr; }
+    .press-grid { grid-template-columns: repeat(2, 1fr); }
+    .footer-top { flex-direction: column; gap: 40px; }
+    .footer-links { gap: 30px; }
+    footer { padding: 48px 24px 28px; }
+  }
+ .video-section {
+  width: 250px; /* initial */
+  margin: 150px auto;
+  position: sticky;
+  top: 100px;
+  transition: width 0.1s linear;
+}
+
+.video-section video {
+  width: 100%;
+  border-radius: 12px;
+}
+  
+</style>
+</head>
+
+<body>
+  
+  
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#" class="nav-logo">MONK<span>-E</span></a>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#work">Work</a></li>
+    <li><a href="#creators">Creators</a></li>
+    <li><a href="#press">Press</a></li>
+    <li><a href="#about">About</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">Contact Us →</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+   <video autoplay muted loop playsinline class="hero-video">
+    <source src="C:\Users\asus\OneDrive\Desktop\monk\video\Shorter-show-reel----2620p (1).mp4`" type="video/mp4">
+  </video>
+
+  <div class="hero-noise"></div>
+</video>
+  <div class="hero-bg"></div>
+  <div class="hero-noise"></div>
+  <div class="hero-eyebrow">India's Largest Creator Business</div>
+  <h1 class="hero-title">
+    <div>CREATOR</div>
+    <div class="line2">ECONOMY</div>
+    <div><em class="italic-word">Redefined.</em></div>
+  </h1>
+  <p class="hero-sub">85B+ views, iconic campaigns, impossible collabs, and culture-defining digital shows with top global brands.</p>
+  <div class="hero-actions">
+    <a href="#work" class="btn-primary">The Proof is in the Work <span class="arrow">→</span></a>
+    <div class="hero-divider"></div>
+    <div class="hero-stat">
+      <span class="hero-stat-num">85B+</span>
+      <span class="hero-stat-label">Total Views</span>
+    </div>
+    <div class="hero-divider"></div>
+    <div class="hero-stat">
+      <span class="hero-stat-num">120+</span>
+      <span class="hero-stat-label">Creators</span> 
+    </div>
+    <div class="hero-divider"></div>
+    <div class="hero-stat">
+      <span class="hero-stat-num">200+</span>
+      <span class="hero-stat-label">Brand Partners</span>
+    </div>
+    <!-- video -->
+    
+
+  <div class="video-section">
+  <video  controls src="c:\Users\asus\OneDrive\Desktop\video1.mp4" autoplay muted loop></video>
+</div>
+    <!-- video -->
+
+
+   </div>  
+
+
+
+
+
+</section>
+
+<!-- BRAND MARQUEE -->
+<section class="marquee-section">
+  <div class="marquee-label">When brands let us cook</div>
+  <div class="marquee-track" id="marqueeTrack">
+    <div class="brand-pill"><span class="dot"></span> ZOMATO</div>
+    <div class="brand-pill"><span class="dot"></span> NYKAA</div>
+    <div class="brand-pill"><span class="dot"></span> SPRITE</div>
+    <div class="brand-pill"><span class="dot"></span> BOAT</div>
+    <div class="brand-pill"><span class="dot"></span> FLIPKART</div>
+    <div class="brand-pill"><span class="dot"></span> FASTRACK</div>
+    <div class="brand-pill"><span class="dot"></span> VIVO</div>
+    <div class="brand-pill"><span class="dot"></span> LICIOUS</div>
+    <!-- duplicate -->
+    <div class="brand-pill"><span class="dot"></span> ZOMATO</div>
+    <div class="brand-pill"><span class="dot"></span> NYKAA</div>
+    <div class="brand-pill"><span class="dot"></span> SPRITE</div>
+    <div class="brand-pill"><span class="dot"></span> BOAT</div>
+    <div class="brand-pill"><span class="dot"></span> FLIPKART</div>
+    <div class="brand-pill"><span class="dot"></span> FASTRACK</div>
+    <div class="brand-pill"><span class="dot"></span> VIVO</div>
+    <div class="brand-pill"><span class="dot"></span> LICIOUS</div>
+  </div>
+</section>
+
+<!-- ABOUT STRIP -->
+<section class="about-strip" id="about">
+  <div class="about-left reveal">
+    <div class="section-eyebrow">Recording</div>
+    <p class="about-text">
+      We offer brands <strong>world-class client servicing</strong> and unmatched cost efficiency by leveraging our extensive network in the industry. We love what we do, and we've spent <strong>7 years building well-oiled systems</strong> that ensure we do it well.
+    </p>
+    <a href="#" class="about-link">Who We Are →</a>
+  </div>
+  <div class="about-right">
+    <div class="stat-box reveal">
+      <div class="stat-num">7<span>+</span></div>
+      <div class="stat-desc">Years of building<br>the creator economy</div>
+    </div>
+    <div class="stat-box reveal">
+      <div class="stat-num">50<span>+</span></div>
+      <div class="stat-desc">Campaign specialists<br>on our team</div>
+    </div>
+    <div class="stat-box reveal">
+      <div class="stat-num">120<span>+</span></div>
+      <div class="stat-desc">Exclusive creators<br>across all niches</div>
+    </div>
+    
+    <div class="stat-box reveal">
+      <div class="stat-num">85<span>B</span></div>
+      <div class="stat-desc">Total views<br>generated</div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="section-header reveal">
+    <div>
+      <div class="section-eyebrow">Services</div>
+      <h2 class="section-title">WHAT WE<br>OFFER</h2>
+    </div>
+    
+  </div>
+  <div class="services-grid">
+    <div class="service-card reveal">
+      <div class="service-num">01</div>
+      <div class="service-name">INFLUENCER<br>MARKETING</div>
+      <p class="service-desc">A team of 50+ specialists to ideate, execute, and deliver desired outcomes for brands at scale.</p>
+      <div class="service-tags">
+        <span class="tag">Strategic Partnerships</span>
+        <span class="tag">Campaign Reports</span>
+        <span class="tag">Optimized Costs</span>
+      </div>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-num">02</div>
+      <div class="service-name">DIGITAL<br>IPs</div>
+      <p class="service-desc">Original creator-led shows for brands that build stronger recall than short-form content.</p>
+      <div class="service-tags">
+        <span class="tag">Brand Alignment</span>
+        <span class="tag">Storytelling</span>
+        <span class="tag">Scale Production</span>
+      </div>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-num">03</div>
+      <div class="service-name">TALENT<br>MANAGEMENT</div>
+      <p class="service-desc">Exclusively representing 120+ powerhouse creators across all categories in the digital ecosystem.</p>
+      <div class="service-tags">
+        <span class="tag">Direct Access</span>
+        <span class="tag">All Niches</span>
+        <span class="tag">Nation-wide</span>
+      </div>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-num">04</div>
+      <div class="service-name">MONK-E<br>STUDIOS</div>
+      <p class="service-desc">Full-service creative production house delivering high-quality video content for brands and creators.</p>
+      <div class="service-tags">
+        <span class="tag">Studio Space</span>
+        <span class="tag">Pro Equipment</span>
+        <span class="tag">End-to-End</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BRANDS -->
+<section class="brands-section" id="brands">
+  <div class="section-header reveal">
+    <div>
+      <div class="section-eyebrow">Brands</div>
+      <h2 class="section-title">TRUSTED BY<br>INDUSTRY LEADERS</h2>
+    </div>
+    <div class="brands-stats" style="align-items:flex-end;">
+      <div class="brand-stat">
+        <span class="brand-stat-num">10,000<span>+</span></span>
+        <span class="brand-stat-label">Campaigns</span>
+      </div>
+      <div class="brand-stat">
+        <span class="brand-stat-num">200<span>+</span></span>
+        <span class="brand-stat-label">Brands</span>
+      </div>
+    </div>
+  </div>
+  <div class="brands-marquee-wrapper">
+    <div class="brands-marquee-inner" id="brandMarquee">
+      <div class="brand-logo-box">APPLE</div>
+      <div class="brand-logo-box">PONDS</div>
+      <div class="brand-logo-box">JIO HOTSTAR</div>
+      <div class="brand-logo-box">ZOMATO</div>
+      <div class="brand-logo-box">FLIPKART</div>
+      <div class="brand-logo-box">ASIAN PAINTS</div>
+      <div class="brand-logo-box">URBAN COMPANY</div>
+      <div class="brand-logo-box">HERO MOTOCORP</div>
+      <div class="brand-logo-box">LIQUID IV</div>
+      <div class="brand-logo-box">DOT & KEY</div>
+      <!-- duplicate -->
+      <div class="brand-logo-box">APPLE</div>
+      <div class="brand-logo-box">PONDS</div>
+      <div class="brand-logo-box">JIO HOTSTAR</div>
+      <div class="brand-logo-box">ZOMATO</div>
+      <div class="brand-logo-box">FLIPKART</div>
+      <div class="brand-logo-box">ASIAN PAINTS</div>
+      <div class="brand-logo-box">URBAN COMPANY</div>
+      <div class="brand-logo-box">HERO MOTOCORP</div>
+      <div class="brand-logo-box">LIQUID IV</div>
+      <div class="brand-logo-box">DOT & KEY</div>
+    </div>
+  </div>
+</section>
+
+<!-- CREATORS -->
+<section class="creators-section" id="creators">
+  <div class="section-header reveal">
+    <div>
+      <div class="section-eyebrow">Monk-E Exclusives</div>
+      <h2 class="section-title">TOP<br>CREATORS</h2>
+    </div>
+    <a href="#" class="btn-primary">View All →</a>
+  </div>
+  <div class="creators-scroll">
+    <div class="creator-card reveal">
+      <img class="creator-img" src="https://cdn.prod.website-files.com/67a6cf2f9e5daef66d265dec/6822e7ee8c44137c00014e41_Sutej.webp" alt="Sutej Pannu" loading="lazy">
+      <div class="creator-overlay">
+        <div class="creator-name">SUTEJ PANNU</div>
+        <div class="creator-location">Mumbai, India</div>
+        <div class="creator-followers">833K Followers</div>
+      </div>
+    </div>
+    <div class="creator-card reveal">
+      <img class="creator-img" src="https://cdn.prod.website-files.com/67a6cf2f9e5daef66d265dec/6822ebdf87b76987ec02e7bb_MumbaikerNikhil.avif" alt="Mumbiker Nikhil" loading="lazy">
+      <div class="creator-overlay">
+        <div class="creator-name">MUMBIKER NIKHIL</div>
+        <div class="creator-location">Mumbai</div>
+        <div class="creator-followers">4M Followers</div>
+      </div>
+    </div>
+    <div class="creator-card reveal">
+      <img class="creator-img" src="https://cdn.prod.website-files.com/67a6cf2f9e5daef66d265dec/682edfd99a768592fd0e8544_471310082_18387312352102003_7091835648588448414_n.jpg" alt="Ankit Baiyanpuria" loading="lazy">
+      <div class="creator-overlay">
+        <div class="creator-name">ANKIT BAIYANPURIA</div>
+        <div class="creator-location">Haryana</div>
+        <div class="creator-followers">4.72M Followers</div>
+      </div>
+    </div>
+    <div class="creator-card reveal">
+      <img class="creator-img" src="https://cdn.prod.website-files.com/67a6cf2f9e5daef66d265dec/6822e0346a85dd05c440c99e_Pearle.webp" alt="Pearle Maaney" loading="lazy">
+      <div class="creator-overlay">
+        <div class="creator-name">PEARLE MAANEY</div>
+        <div class="creator-location">Kochi</div>
+        <div class="creator-followers">4.22M Followers</div>
+      </div>
+    </div>
+    <div class="creator-card reveal">
+      <img class="creator-img" src="https://cdn.prod.website-files.com/67a6cf2f9e5daef66d265dec/6822df8cb044ed3fb0c4dacc_Yashi.jpeg" alt="Yashi Tank" loading="lazy">
+      <div class="creator-overlay">
+        <div class="creator-name">YASHI TANK</div>
+        <div class="creator-location">Jaipur</div>
+        <div class="creator-followers">3.2M Followers</div>
+      </div>
+    </div>
+    <div class="creator-card reveal">
+      <img class="creator-img" src="https://cdn.prod.website-files.com/67a6cf2f9e5daef66d265dec/6822dc796df5133b5d6705f4_saket.webp" alt="Saket Gokhale" loading="lazy">
+      <div class="creator-overlay">
+        <div class="creator-name">SAKET GOKHALE</div>
+        <div class="creator-location">Delhi</div>
+        <div class="creator-followers">2.12M Followers</div>
+      </div>
+    </div>
+    <div class="creator-card reveal">
+      <img class="creator-img" src="https://cdn.prod.website-files.com/67a6cf2f9e5daef66d265dec/6822e3bec448a23662000b2d_RJ%20Mahvash.webp" alt="RJ Mahvash" loading="lazy">
+      <div class="creator-overlay">
+        <div class="creator-name">RJ MAHVASH</div>
+        <div class="creator-location">Mumbai</div>
+        <div class="creator-followers">854K Followers</div>
+      </div>
+    </div>
+    <div class="creator-card reveal">
+      <img class="creator-img" src="https://cdn.prod.website-files.com/67a6cf2f9e5daef66d265dec/6822dd948e5384b36c4553ce_Aastha.webp" alt="Aastha Shah" loading="lazy">
+      <div class="creator-overlay">
+        <div class="creator-name">AASTHA SHAH</div>
+        <div class="creator-location">Mumbai</div>
+        <div class="creator-followers">874K Followers</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CASE STUDIES -->
+<section class="case-studies" id="work">
+  <div class="section-header reveal">
+    <div>
+      <div class="section-eyebrow">Case Studies</div>
+      <h2 class="section-title">SEE HOW WE<br>DELIVERED</h2>
+    </div>
+    <a href="#" class="btn-primary">See More →</a>
+  </div>
+  <div class="cases-grid">
+    <div class="case-card reveal">
+      <div class="case-tag">Dec 2024</div>
+      <div class="case-brand-logo">HERO MOTOCORP</div>
+      <div class="case-title">XOOM PATROL</div>
+      <p class="case-desc">India's first-ever scooter-driven travel & adventure series. A 6-episode journey exploring new destinations across the country with Vineeth Kumar and experts from PowerDrift.</p>
+      <div class="case-meta">
+        <div class="case-meta-item">
+          <span class="case-meta-label">Type</span>
+          <span class="case-meta-value">Digital IP</span>
+        </div>
+        <div class="case-meta-item">
+          <span class="case-meta-label">Episodes</span>
+          <span class="case-meta-value">6</span>
+        </div>
+      </div>
+    </div>
+    <div class="case-card reveal">
+      <div class="case-tag">Sep 2024</div>
+      <div class="case-brand-logo">ASIAN PAINTS</div>
+      <div class="case-title">PRAGATI KE RANG</div>
+      <p class="case-desc">India's first rural content IP featuring regional YouTube creators including Ankit Baiyanpuria for the launch of NeoBharat Latex paint in rural markets.</p>
+      <div class="case-meta">
+        <div class="case-meta-item">
+          <span class="case-meta-label">Type</span>
+          <span class="case-meta-value">Regional IP</span>
+        </div>
+        <div class="case-meta-item">
+          <span class="case-meta-label">Reach</span>
+          <span class="case-meta-value">Pan-India</span>
+        </div>
+      </div>
+    </div>
+    <div class="case-card reveal">
+      <div class="case-tag">Sep 2024</div>
+      <div class="case-brand-logo">URBAN COMPANY</div>
+      <div class="case-title">STYLE MY SPACE</div>
+      <p class="case-desc">The ultimate home-swapping experience where celebrity BFFs swap homes and give each other's space a stylish makeover with Urban Company's premium services.</p>
+      <div class="case-meta">
+        <div class="case-meta-item">
+          <span class="case-meta-label">Type</span>
+          <span class="case-meta-value">Web Series</span>
+        </div>
+        <div class="case-meta-item">
+          <span class="case-meta-label">Format</span>
+          <span class="case-meta-value">Entertainment</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRESS -->
+<section class="press-section" id="press">
+  <div class="section-header reveal">
+    <div>
+      <div class="section-eyebrow">Press Coverage</div>
+      <h2 class="section-title">AS FEATURED<br>IN</h2>
+    </div>
+  </div>
+  <div class="press-grid">
+    <a href="#" class="press-item reveal">FINANCIAL EXPRESS</a>
+    <a href="#" class="press-item reveal">HINDUSTAN TIMES</a>
+    <a href="#" class="press-item reveal">THE HINDU</a>
+    <a href="#" class="press-item reveal">FORBES</a>
+    <a href="#" class="press-item reveal">EXCHANGE4MEDIA</a>
+    <a href="#" class="press-item reveal">YOURSTORY</a>
+    <a href="#" class="press-item reveal">STORYBOARD18</a>
+    <a href="#" class="press-item reveal">DNA INDIA</a>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section" id="contact">
+  <div class="cta-tagline reveal">
+    <div>NEW-AGE</div>
+    <div class="outline">MEDIA</div>
+    <div><em class="italic">Breakout</em> STORIES</div>
+  </div>
+  <a href="mailto:business@monk-e.in" class="cta-btn reveal">Connect With Us →</a>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <div class="footer-logo">MONK<span>-E</span></div>
+      <div class="footer-tagline">India's Largest Creator Business.<br>Building culture through content.</div>
+      <a href="mailto:business@monk-e.in" class="footer-email">business@monk-e.in</a>
+    </div>
+    <div class="footer-links">
+      <div class="footer-col">
+        <h4>Navigation</h4>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#work">Work</a></li>
+          <li><a href="#creators">Creators</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Services</h4>
+        <ul>
+          <li><a href="#services">Influencer Marketing</a></li>
+          <li><a href="#services">Digital IPs</a></li>
+          <li><a href="#services">Talent Management</a></li>
+          <li><a href="#services">Monk-E Studios</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms of Service</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-copy">Copyright © Monk Entertainment 2025. All Rights Reserved.</div>
+    <div class="footer-legal">
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Custom cursor
+  const cursor = document.getElementById('cursor');
+  const ring = document.getElementById('cursorRing');
+  let mx = 0, my = 0, rx = 0, ry = 0;
+  document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
+  function animateCursor() {
+    cursor.style.left = mx + 'px';
+    cursor.style.top = my + 'px';
+    rx += (mx - rx) * 0.12;
+    ry += (my - ry) * 0.12;
+    ring.style.left = rx + 'px';
+    ring.style.top = ry + 'px';
+    requestAnimationFrame(animateCursor);
+  }
+  animateCursor();
+  document.querySelectorAll('a, button').forEach(el => {
+    el.addEventListener('mouseenter', () => { cursor.style.transform = 'translate(-50%,-50%) scale(2.5)'; });
+    el.addEventListener('mouseleave', () => { cursor.style.transform = 'translate(-50%,-50%) scale(1)'; });
+  });
+
+  // Navbar scroll
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 60);
+  });
+
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 60);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+  reveals.forEach(el => observer.observe(el));
+
+  // Counter animation
+  function animateCounter(el, target, suffix = '') {
+    let start = 0;
+    const isFloat = target % 1 !== 0;
+    const step = target / 60;
+    const timer = setInterval(() => {
+      start += step;
+      if (start >= target) { start = target; clearInterval(timer); }
+      el.textContent = (isFloat ? start.toFixed(1) : Math.floor(start)) + suffix;
+    }, 16);
+  }
+  
+
+
+  // video logic
+ 
+  const videoSection = document.querySelector(".video-section");
+
+  const minWidth = 250;
+  const maxWidth = 850;
+
+  window.addEventListener("scroll", () => {
+    let scroll = window.scrollY;
+
+    // kitne scroll me full size ho (adjustable)
+    let maxScroll = 600;
+
+    // progress (0 → 1)
+    let progress = scroll / maxScroll;
+
+    if (progress > 1) progress = 1;
+
+    // width calculate
+    let currentWidth = minWidth + (maxWidth - minWidth) * progress;
+
+    videoSection.style.width = currentWidth + "px";
+  });
+
+
+
+
+</script>
+</body>
+</html>
